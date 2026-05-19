@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <title>Pakistan Pulse — بازار، روپیہ، خبریں</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg0: #0a0e14;
+      --bg1: #121a24;
+      --card: rgba(22, 32, 48, 0.92);
+      --card2: rgba(30, 42, 62, 0.95);
+      --line: rgba(255, 255, 255, 0.08);
+      --text: #f0f4fa;
+      --muted: #8fa3bf;
+      --pk-green: #0d4d2d;
+      --mint: #2ee6a6;
+      --coral: #ff7b5c;
+      --gold: #ffc857;
+      --sky: #5eb8ff;
+      --lilac: #c99cff;
+      --nav-h: 68px;
+      --r: 16px;
+      --r2: 22px;
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+
+    body {
+      margin: 0;
+      font-family: Outfit, system-ui, sans-serif;
+      background: radial-gradient(ellipse 100% 80% at 50% -20%, #1a2840 0%, var(--bg0) 50%);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1.25rem 0.75rem 2rem;
+    }
+
+    .page-hint {
+      text-align: center;
+      max-width: 400px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+      line-height: 1.45;
+    }
+
+    .phone-wrap { position: relative; filter: drop-shadow(var(--shadow)); }
+    .phone-notch {
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 110px;
+      height: 26px;
+      background: #05080d;
+      border-radius: 18px;
+      z-index: 20;
+      box-shadow: inset 0 -2px 6px rgba(0, 0, 0, 0.5);
+    }
+
+    .phone {
+      width: min(392px, 94vw);
+      background: linear-gradient(155deg, #243044 0%, #0d1218 45%, #080c12 100%);
+      border-radius: 40px;
+      padding: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .phone-screen {
+      position: relative;
+      background: linear-gradient(180deg, #0f1624 0%, #0b1018 100%);
+      border-radius: 32px;
+      border: 1px solid var(--line);
+      height: min(88vh, 820px);
+      height: min(88dvh, 820px);
+      min-height: 360px;
+      max-height: min(88vh, 820px);
+      max-height: min(88dvh, 820px);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .status-bar {
+      flex-shrink: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px 6px;
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+    .status-bar strong { color: var(--text); font-weight: 600; }
+
+    .app-header {
+      flex-shrink: 0;
+      padding: 0 16px 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .flag {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #01411c 0%, #01411c 32%, #fff 32%, #fff 65%, #000 65%);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      background: linear-gradient(90deg, #fff, var(--mint));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .btn-refresh {
+      flex: 1;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.78rem;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(46, 230, 166, 0.35);
+      background: linear-gradient(135deg, rgba(46, 230, 166, 0.18), rgba(94, 184, 255, 0.1));
+      color: #b8ffe8;
+      cursor: pointer;
+    }
+    .btn-refresh:disabled { opacity: 0.45; cursor: wait; }
+
+    .panels {
+      flex: 1 1 auto;
+      position: relative;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .panel {
+      display: none;
+      flex: 1 1 auto;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .panel.active {
+      display: flex;
+    }
+
+    .scroll {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-x: hidden;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      touch-action: pan-y;
+      padding: 12px 14px 16px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .scroll::-webkit-scrollbar { width: 3px; }
+    .scroll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); border-radius: 4px; }
+
+    .error-banner {
+      display: none;
+      font-size: 0.74rem;
+      color: #fecaca;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(248, 113, 113, 0.1);
+      border: 1px solid rgba(248, 113, 113, 0.25);
+      margin-bottom: 12px;
+    }
+    .error-banner.show { display: block; }
+
+    .hero-home {
+      border-radius: var(--r2);
+      padding: 16px;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, rgba(46, 230, 166, 0.2) 0%, rgba(94, 184, 255, 0.12) 50%, rgba(201, 156, 255, 0.1) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .hero-home h2 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    .hero-home p { margin: 0; font-size: 0.78rem; color: var(--muted); line-height: 1.45; }
+
+    .quick-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .q-stat {
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      border: 1px solid var(--line);
+    }
+    .q-stat span { display: block; font-size: 0.62rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .q-stat strong { font-size: 0.82rem; font-weight: 700; margin-top: 4px; color: var(--gold); }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 14px 0 8px;
+    }
+    .section-head h3 {
+      margin: 0;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .section-head time { font-size: 0.65rem; color: var(--muted); }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .card-warm {
+      background: linear-gradient(145deg, rgba(255, 123, 92, 0.12), var(--card));
+      border-color: rgba(255, 123, 92, 0.2);
+    }
+    .card-cool {
+      background: linear-gradient(145deg, rgba(94, 184, 255, 0.12), var(--card));
+      border-color: rgba(94, 184, 255, 0.2);
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .stat {
+      padding: 11px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .stat label { font-size: 0.62rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat .value { font-size: 1rem; font-weight: 800; margin-top: 4px; letter-spacing: -0.02em; }
+    .stat .sub { font-size: 0.65rem; color: var(--muted); margin-top: 4px; line-height: 1.35; }
+
+    .currency-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 11px;
+      border-radius: 11px;
+      background: rgba(0, 0, 0, 0.18);
+      margin-bottom: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+    .currency-row:last-child { margin-bottom: 0; }
+    .currency-row .left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .currency-row .fi {
+      font-size: 1.45rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .currency-row .code { font-weight: 700; font-size: 0.88rem; }
+    .currency-row .name { font-size: 0.65rem; color: var(--muted); }
+    .currency-row .rate { text-align: right; font-variant-numeric: tabular-nums; }
+    .currency-row .rate strong { display: block; font-size: 0.86rem; color: var(--mint); }
+    .currency-row .rate small { font-size: 0.62rem; color: var(--muted); }
+
+    .rashan-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .rashan-item {
+      border-radius: 14px;
+      padding: 12px 10px;
+      background: linear-gradient(160deg, rgba(255, 200, 87, 0.12), rgba(0, 0, 0, 0.2));
+      border: 1px solid rgba(255, 200, 87, 0.2);
+    }
+    .rashan-item .ic { font-size: 1.25rem; margin-bottom: 4px; }
+    .rashan-item .nm { font-size: 0.72rem; font-weight: 600; color: #fff; line-height: 1.25; }
+    .rashan-item .un { font-size: 0.62rem; color: var(--muted); }
+    .rashan-item .pr { font-size: 0.95rem; font-weight: 800; color: var(--gold); margin-top: 6px; }
+
+    .elec-table { width: 100%; border-collapse: collapse; font-size: 0.72rem; }
+    .elec-table th, .elec-table td { padding: 8px 6px; text-align: left; border-bottom: 1px solid var(--line); }
+    .elec-table th { color: var(--sky); font-weight: 600; }
+    .elec-note { font-size: 0.68rem; color: var(--muted); line-height: 1.45; margin-top: 10px; }
+
+    .link-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .link-chip {
+      font-size: 0.68rem;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(94, 184, 255, 0.15);
+      color: #9fd4ff;
+      text-decoration: none;
+      border: 1px solid rgba(94, 184, 255, 0.25);
+    }
+
+    .suggest-list { display: flex; flex-direction: column; gap: 10px; }
+    .suggest {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--card2);
+      border: 1px solid var(--line);
+    }
+    .suggest .svg-ic { flex-shrink: 0; width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+    .suggest p { margin: 0; font-size: 0.78rem; line-height: 1.45; color: #dbe6f2; }
+    .suggest strong { color: var(--mint); font-size: 0.72rem; display: block; margin-bottom: 4px; }
+
+    .news-item { padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .news-item:first-child { padding-top: 0; }
+    .news-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .news-item a { color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.86rem; line-height: 1.35; }
+    .news-item a:hover { color: var(--mint); }
+    .news-meta { font-size: 0.65rem; color: var(--muted); margin-top: 6px; }
+
+    .tv-frame {
+      height: 440px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #000;
+    }
+    .tv-frame iframe { width: 100%; height: 100%; border: 0; }
+
+    .bottom-nav {
+      flex-shrink: 0;
+      display: flex;
+      align-items: stretch;
+      justify-content: space-around;
+      gap: 2px;
+      padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+      background: linear-gradient(180deg, rgba(15, 22, 36, 0.6), rgba(8, 12, 18, 0.98));
+      border-top: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-btn {
+      flex: 1;
+      max-width: 72px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.58rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 6px 4px;
+      border-radius: 14px;
+      transition: color 0.2s, background 0.2s;
+    }
+    .nav-btn svg { width: 24px; height: 24px; opacity: 0.75; }
+    .nav-btn:hover { color: #fff; }
+    .nav-btn:hover svg { opacity: 1; }
+    .nav-btn.active {
+      color: #fff;
+      background: linear-gradient(180deg, rgba(46, 230, 166, 0.2), rgba(46, 230, 166, 0.05));
+    }
+    .nav-btn.active svg { opacity: 1; color: var(--mint); }
+
+    .nav-btn.home {
+      max-width: 88px;
+      transform: translateY(-8px);
+    }
+    .nav-btn.home .home-ring {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, var(--mint), #1a9f6e);
+      box-shadow: 0 8px 24px rgba(46, 230, 166, 0.35);
+      color: #042;
+    }
+    .nav-btn.home span { margin-top: 2px; color: var(--mint); }
+    .nav-btn.home:not(.active) .home-ring {
+      background: linear-gradient(145deg, #2a3d52, #1a2535);
+      box-shadow: none;
+      color: var(--muted);
+    }
+    .nav-btn.home.active .home-ring {
+      background: linear-gradient(145deg, var(--mint), #14a372);
+      color: #042;
+    }
+
+    .skeleton {
+      animation: sk 1s ease-in-out infinite;
+      background: linear-gradient(90deg, #1a2434 20%, #2a3a52 50%, #1a2434 80%);
+      background-size: 200% 100%;
+      border-radius: 8px;
+      height: 14px;
+    }
+    @keyframes sk {
+      0% { background-position: 100% 0; }
+      100% { background-position: -100% 0; }
+    }
+
+    .footnote {
+      max-width: 392px;
+      margin-top: 1.25rem;
+      padding: 0 12px;
+      font-size: 0.72rem;
+      color: var(--muted);
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .pk-tag {
+      display: inline-block;
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(46, 230, 166, 0.15);
+      color: var(--mint);
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .city-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .city-chip {
+      font-family: inherit;
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(0, 0, 0, 0.2);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .city-chip.active {
+      border-color: rgba(46, 230, 166, 0.55);
+      background: rgba(46, 230, 166, 0.18);
+      color: #d1ffef;
+    }
+
+    .basket-help {
+      font-size: 0.74rem;
+      color: #c5d4e8;
+      line-height: 1.5;
+      margin: 0 0 12px;
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(94, 184, 255, 0.08);
+      border: 1px solid rgba(94, 184, 255, 0.2);
+    }
+    .basket-help strong { color: var(--gold); }
+
+    .sarafa-block {
+      margin-bottom: 12px;
+      padding: 12px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(255, 200, 87, 0.18), rgba(0, 0, 0, 0.25));
+      border: 1px solid rgba(255, 200, 87, 0.35);
+    }
+    .sarafa-block h4 {
+      margin: 0 0 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .sarafa-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .sarafa-cell {
+      padding: 10px;
+      border-radius: 11px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .sarafa-cell span { font-size: 0.62rem; color: var(--muted); display: block; }
+    .sarafa-cell strong { font-size: 0.92rem; font-weight: 800; color: #fff; margin-top: 4px; display: block; }
+  </style>
+</head>
+<body>
+  <p class="page-hint">Pakistan-focused panels: live PKR &amp; PSX, kitchen basket (PKR, partly FX-adjusted), bijli slabs (guide + official links), and Dawn news. Bottom bar: Home in the centre.</p>
+
+  <div class="phone-wrap">
+    <div class="phone-notch" aria-hidden="true"></div>
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="status-bar">
+          <span><strong id="clock">…</strong></span>
+          <span class="pk-tag">PKT</span>
+        </div>
+
+        <header class="app-header">
+          <div class="brand">
+            <div class="flag" aria-hidden="true"></div>
+            <div>
+              <h1>Pakistan Pulse</h1>
+              <p id="subHead">بازار · PKR · PSX · خبریں</p>
+            </div>
+          </div>
+          <div class="toolbar">
+            <button type="button" class="btn-refresh" id="btnRefresh">تازہ کریں / Refresh</button>
+          </div>
+          <div class="error-banner" id="errBanner" role="alert" style="margin-top:10px"></div>
+        </header>
+
+        <div class="panels">
+          <!-- HOME -->
+          <div class="panel active" id="panel-home" role="tabpanel">
+            <div class="scroll">
+              <div class="hero-home">
+                <h2>آج کا پاکستان</h2>
+                <p>Live PKR, <strong style="color:var(--gold)">Pakistan sarafa gold</strong> (24K/22K tola &amp; 10g), PSX, and a <strong>rashan basket</strong> you can switch by city.</p>
+                <div class="quick-stats">
+                  <div class="q-stat"><span>USD → PKR</span><strong id="homeUsd">—</strong></div>
+                  <div class="q-stat"><span>24K gold / tola</span><strong id="homeGold">—</strong></div>
+                  <div class="q-stat"><span>Rashan basket</span><strong id="homeBasket">—</strong></div>
+                </div>
+                <p class="basket-help" id="basketHelpNote">
+                  <strong>What is the rashan basket?</strong> It is the <em>sum in PKR</em> of the grocery tiles in the Rashan tab (atta, rice, sugar, ghee, oil, dal, milk, eggs, chicken, naan). It is a <strong>rough “one trip” retail estimate</strong> for budgeting — not a government price list. Pick your city: prices shift a little (transport, mandi). Items with imported inputs (ghee, oil) also nudge when USD/PKR moves.
+                </p>
+              </div>
+
+              <div class="section-head"><h3>Suggestions</h3><time>مشورے</time></div>
+              <div class="card">
+                <div class="suggest-list" id="suggestionsHome"></div>
+              </div>
+
+              <div class="section-head"><h3>Official &amp; local</h3><time>Links</time></div>
+              <div class="card card-cool">
+                <p style="margin:0 0 8px;font-size:0.78rem;color:var(--muted);line-height:1.45">Use these for <strong style="color:#fff">Pakistan-only</strong> tariffs, PSX hours, and notified prices.</p>
+                <div class="link-row">
+                  <a class="link-chip" href="https://www.sbp.org.pk/" target="_blank" rel="noopener">SBP</a>
+                  <a class="link-chip" href="https://nepra.org.pk/" target="_blank" rel="noopener">NEPRA</a>
+                  <a class="link-chip" href="https://www.psx.com.pk/" target="_blank" rel="noopener">PSX</a>
+                  <a class="link-chip" href="https://www.pbs.gov.pk/" target="_blank" rel="noopener">PBS stats</a>
+                  <a class="link-chip" href="https://www.dawn.com/business" target="_blank" rel="noopener">Dawn Business</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RATES -->
+          <div class="panel" id="panel-rates" role="tabpanel">
+            <div class="scroll">
+              <div class="section-head"><h3>PKR — روپیہ</h3><time id="fxTime">—</time></div>
+              <div class="card card-cool">
+                <div class="grid-2" id="overviewGrid"></div>
+                <p style="margin:12px 0 0;font-size:0.68rem;color:var(--muted);">Open-market style PKR crosses (not identical to SBP sheet on every date).</p>
+              </div>
+              <div class="section-head"><h3>Major crosses</h3><time id="crossTime">—</time></div>
+              <p style="margin:0 0 8px;font-size:0.7rem;color:var(--muted);line-height:1.45">Flag = country of that currency. Rates are PKR per 1 unit of foreign currency.</p>
+              <div class="card" id="currencyList"></div>
+            </div>
+          </div>
+
+          <!-- RASHAN + BIJLI -->
+          <div class="panel" id="panel-rashan" role="tabpanel">
+            <div class="scroll">
+              <div class="section-head"><h3>Rashan — راشن</h3><time id="rashanTime">—</time></div>
+              <p class="basket-help" style="margin-bottom:12px">
+                Choose a <strong>major city</strong> for slightly different retail levels. <strong>Bijli</strong> slabs below follow the same city’s main DISCO (illustrative only — always use your own bill).
+              </p>
+              <div class="city-chips" id="cityChips" aria-label="City"></div>
+
+              <div class="card card-warm">
+                <p style="margin:0 0 10px;font-size:0.72rem;color:var(--muted);line-height:1.45">
+                  <strong style="color:var(--gold)">Retail benchmark</strong> for <span id="rashanCityLabel">—</span>. Edit item PKR in <code style="font-size:0.65rem">RASHAN_BASE</code> in this file to match your bazaar.
+                </p>
+                <div class="rashan-grid" id="rashanGrid"></div>
+              </div>
+
+              <div class="section-head"><h3>Bijli — بجلی</h3><time id="bijliCityLabel">—</time></div>
+              <div class="card">
+                <p class="elec-note" style="margin-top:0">
+                  <strong id="elecDiscName">—</strong> — approximate <strong>domestic</strong> variable Rs/unit (unprotected category, rounded). <strong>KE, LESCO, IESCO, PESCO, QESCO</strong> tariffs differ; numbers are scaled for the selected city for planning only.
+                </p>
+                <table class="elec-table">
+                  <thead><tr><th>Units / month</th><th>~ Rs / unit</th></tr></thead>
+                  <tbody id="elecBody"></tbody>
+                </table>
+                <p class="elec-note">Peak hours (typically summer evenings) cost more on ToU meters. Solar net metering rules are on NEPRA’s site.</p>
+                <div class="link-row">
+                  <a class="link-chip" href="https://nepra.org.pk/tariff" target="_blank" rel="noopener">NEPRA tariffs</a>
+                  <a class="link-chip" href="https://www.ke.com.pk/" target="_blank" rel="noopener">K-Electric</a>
+                  <a class="link-chip" href="https://www.lesco.gov.pk/" target="_blank" rel="noopener">LESCO</a>
+                  <a class="link-chip" href="https://www.iesco.com.pk/" target="_blank" rel="noopener">IESCO</a>
+                  <a class="link-chip" href="https://www.pesco.gov.pk/" target="_blank" rel="noopener">PESCO</a>
+                  <a class="link-chip" href="https://www.qesco.com.pk/" target="_blank" rel="noopener">QESCO</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MARKETS -->
+          <div class="panel" id="panel-markets" role="tabpanel">
+            <div class="scroll">
+              <div class="section-head"><h3>Sona / chandi / crypto</h3><time id="metalTime">—</time></div>
+              <div class="card">
+                <p style="margin:0 0 10px;font-size:0.7rem;color:var(--muted);line-height:1.45">
+                  <strong style="color:var(--gold)">Pakistan sarafa</strong> (below) matches typical <strong>May 13, 2026</strong> board-style quotes (24K &amp; 22K, tola &amp; 10g). <strong>Chandi</strong> and <strong>BTC/ETH</strong> use live international references (not local chandi shop).
+                </p>
+                <div id="metalGrid"></div>
+              </div>
+              <div class="section-head"><h3>PSX — پاکستان اسٹاک</h3><time>TradingView</time></div>
+              <div class="tv-frame">
+                <iframe id="tvPsx" data-src="https://www.tradingview-widget.com/embed-widget/market-overview/?exchanges=%5B%7B%22value%22%3A%22PSX%22%2C%22description%22%3A%22Pakistan%22%7D%5D&locale=en&colorTheme=dark&isTransparent=true&showChart=true&dateRange=12M" title="PSX" loading="lazy"></iframe>
+              </div>
+            </div>
+          </div>
+
+          <!-- NEWS -->
+          <div class="panel" id="panel-news" role="tabpanel">
+            <div class="scroll">
+              <div class="section-head"><h3>News — خبریں</h3><time id="newsTime">—</time></div>
+              <div class="card" id="newsBox"></div>
+            </div>
+          </div>
+        </div>
+
+        <nav class="bottom-nav" aria-label="Main">
+          <button type="button" class="nav-btn" data-tab="rates" aria-label="Rates">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/><circle cx="12" cy="12" r="9" stroke-opacity=".25"/></svg>
+            PKR
+          </button>
+          <button type="button" class="nav-btn" data-tab="rashan" aria-label="Rashan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6-5 6 5v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V9z"/><path d="M9 22V12h6v10"/></svg>
+            Rashan
+          </button>
+          <button type="button" class="nav-btn home active" data-tab="home" aria-label="Home">
+            <span class="home-ring">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+            </span>
+            Home
+          </button>
+          <button type="button" class="nav-btn" data-tab="markets" aria-label="Markets">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 16l4-4 4 4 5-7"/></svg>
+            PSX
+          </button>
+          <button type="button" class="nav-btn" data-tab="news" aria-label="News">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2zm0 0a2 2 0 0 1-2-2v-9h7v9a2 2 0 0 1-2 2H4z"/><path d="M10 6h8M10 10h8M10 14h4"/></svg>
+            News
+          </button>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <p class="footnote">
+    Live: ExchangeRate-API, CoinGecko (silver + crypto), Dawn (rss2json / Jina), TradingView PSX. <strong>Gold (sarafa)</strong> is set to your May 13, 2026 reference. Rashan + bijli are <strong>city-tuned estimates</strong> — confirm with shop &amp; bill.
+  </p>
+
+  <script>
+    (function () {
+      var TZ = "Asia/Karachi";
+      var FX_URL = "https://api.exchangerate-api.com/v4/latest/PKR";
+      var COINGECKO_URL =
+        "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,kinesis-silver&vs_currencies=usd,pkr&include_last_updated_at=true";
+      var NEWS_FEEDS = [
+        "https://www.dawn.com/feeds/business",
+        "https://www.dawn.com/feeds/latest",
+        "https://www.dawn.com/feeds/pakistan"
+      ];
+
+      var SARAFI_GOLD = {
+        dateLabel: "May 13, 2026",
+        k24Tola: 479000,
+        k24_10g: 410665,
+        k22Tola: 439196,
+        k22_10g: 376443
+      };
+
+      var CURRENCY_SHOW = [
+        ["USD", "US Dollar", "\uD83C\uDDFA\uD83C\uDDF8"],
+        ["EUR", "Euro", "\uD83C\uDDEA\uD83C\uDDFA"],
+        ["GBP", "Pound", "\uD83C\uDDEC\uD83C\uDDE7"],
+        ["SAR", "Saudi Riyal", "\uD83C\uDDF8\uD83C\uDDE6"],
+        ["AED", "UAE Dirham", "\uD83C\uDDE6\uD83C\uDDEA"],
+        ["INR", "Indian Rupee", "\uD83C\uDDEE\uD83C\uDDF3"],
+        ["CNY", "Yuan", "\uD83C\uDDE8\uD83C\uDDF3"],
+        ["TRY", "Turkish Lira", "\uD83C\uDDF9\uD83C\uDDF7"],
+        ["JPY", "Yen", "\uD83C\uDDEF\uD83C\uDDF5"],
+        ["CHF", "Franc", "\uD83C\uDDE8\uD83C\uDDED"]
+      ];
+
+      var CITY_PROFILES = {
+        khi: {
+          label: "Karachi",
+          disc: "K-Electric (urban)",
+          rashanMult: 1.02,
+          elecMult: 1.06,
+          util: "https://www.ke.com.pk/"
+        },
+        lhr: {
+          label: "Lahore",
+          disc: "LESCO",
+          rashanMult: 1,
+          elecMult: 1,
+          util: "https://www.lesco.gov.pk/"
+        },
+        isb: {
+          label: "Islamabad / Rawalpindi",
+          disc: "IESCO",
+          rashanMult: 1.03,
+          elecMult: 0.98,
+          util: "https://www.iesco.com.pk/"
+        },
+        pesh: {
+          label: "Peshawar",
+          disc: "PESCO",
+          rashanMult: 0.97,
+          elecMult: 0.95,
+          util: "https://www.pesco.gov.pk/"
+        },
+        qta: {
+          label: "Quetta",
+          disc: "QESCO",
+          rashanMult: 0.94,
+          elecMult: 0.92,
+          util: "https://www.qesco.com.pk/"
+        }
+      };
+
+      var USD_ANCHOR = 279;
+      var RASHAN_BASE = [
+        { icon: "\uD83C\uDF3E", name: "Atta", unit: "20 kg bag", pkr: 2920, usdSens: 0.08 },
+        { icon: "\uD83C\uDF5A", name: "Rice (sada)", unit: "5 kg", pkr: 1180, usdSens: 0.12 },
+        { icon: "\uD83C\uDF6C", name: "Sugar", unit: "1 kg", pkr: 142, usdSens: 0.05 },
+        { icon: "\uD83E\uDDC8", name: "Ghee", unit: "1 kg pouch", pkr: 1180, usdSens: 0.38 },
+        { icon: "\uD83E\uDED2", name: "Cooking oil", unit: "5 L tin", pkr: 5280, usdSens: 0.42 },
+        { icon: "\uD83E\uDED8", name: "Dal masoor", unit: "1 kg", pkr: 305, usdSens: 0.1 },
+        { icon: "\uD83E\uDD5B", name: "Milk (packed)", unit: "1 L", pkr: 218, usdSens: 0.06 },
+        { icon: "\uD83E\uDD5A", name: "Eggs", unit: "12 adad", pkr: 315, usdSens: 0.08 },
+        { icon: "\uD83C\uDF57", name: "Chicken", unit: "1 kg", pkr: 695, usdSens: 0.12 },
+        { icon: "\uD83E\uDD56", name: "Naan / roti", unit: "bakery avg.", pkr: 35, usdSens: 0.02 }
+      ];
+
+      var ELEC_BASE_SLABS = [
+        { range: "1 \u2013 100", pkPerUnit: 32 },
+        { range: "101 \u2013 200", pkPerUnit: 36 },
+        { range: "201 \u2013 300", pkPerUnit: 40 },
+        { range: "301 \u2013 400", pkPerUnit: 44 },
+        { range: "401 \u2013 500", pkPerUnit: 48 },
+        { range: "501 \u2013 700", pkPerUnit: 52 },
+        { range: "700+", pkPerUnit: "55+" }
+      ];
+
+      var SUGGESTIONS = [
+        { c: "linear-gradient(135deg,#2ee6a6,#14a372)", svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#042" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>', t: "Peak bijli", d: "Run AC, iron, and water motor after 11 pm or before 5 pm where your DISCO offers lower ToU rates — check your meter category on the bill." },
+        { c: "linear-gradient(135deg,#ffc857,#ff7b5c)", svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#321" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>', t: "Rashan savings", d: "Buy atta / oil / ghee from wholesale mandi Thursday–Friday; compare DC-notified list on your province’s price magistrate page before weekly shopping." },
+        { c: "linear-gradient(135deg,#5eb8ff,#3d6fd9)", svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#023" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>', t: "Remittance PKR", d: "Compare bank TT vs exchange companies vs RDA accounts — SBP publishes reference FX; your card rate is rarely the best for large transfers." },
+        { c: "linear-gradient(135deg,#c99cff,#7c5cbf)", svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#201" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 16l4-4 4 4 5-7"/></svg>', t: "PSX hours", d: "Cash market Mon–Fri; watch pre-open alerts on PSX &amp; your broker app — avoid market-on-close if you are new; use KSE-100 as mood, not single-stock advice." }
+      ];
+
+      var errEl = document.getElementById("errBanner");
+      var btn = document.getElementById("btnRefresh");
+      var fmtPkr = new Intl.NumberFormat("en-PK", { maximumFractionDigits: 0 });
+      var fmtPkr2 = new Intl.NumberFormat("en-PK", { maximumFractionDigits: 2 });
+      var fmtUsd = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
+      var fmtUsdInt = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+
+      var state = { pkrPerUsd: null, tvLoaded: false, cityId: "khi" };
+
+      function showErr(m) { errEl.textContent = m; errEl.classList.add("show"); }
+      function clearErr() { errEl.classList.remove("show"); errEl.textContent = ""; }
+
+      function fmtKarachi(d) {
+        return d.toLocaleString("en-PK", {
+          timeZone: TZ,
+          weekday: "short",
+          month: "short",
+          day: "numeric",
+          year: "numeric",
+          hour: "numeric",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: true
+        });
+      }
+
+      function tickClock() {
+        document.getElementById("clock").textContent = fmtKarachi(new Date());
+      }
+
+      function setTab(name) {
+        document.querySelectorAll(".panel").forEach(function (p) {
+          p.classList.toggle("active", p.id === "panel-" + name);
+        });
+        document.querySelectorAll(".nav-btn").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-tab") === name);
+        });
+        if (name === "markets" && !state.tvLoaded) {
+          var ifr = document.getElementById("tvPsx");
+          if (ifr && ifr.getAttribute("data-src") && !ifr.getAttribute("src")) {
+            ifr.setAttribute("src", ifr.getAttribute("data-src"));
+            state.tvLoaded = true;
+          }
+        }
+      }
+
+      document.querySelectorAll(".nav-btn").forEach(function (b) {
+        b.addEventListener("click", function () {
+          setTab(b.getAttribute("data-tab"));
+        });
+      });
+
+      function pkrPerForeign(rates, code) {
+        var r = rates[code];
+        if (!r || r === 0) return null;
+        return 1 / r;
+      }
+
+      function fetchJson(url, opts) {
+        opts = opts || {};
+        return fetch(url, { cache: "no-store", signal: opts.signal }).then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        });
+      }
+
+      function fetchText(url, opts) {
+        opts = opts || {};
+        return fetch(url, { cache: "no-store", signal: opts.signal }).then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.text();
+        });
+      }
+
+      function withTimeout(ms, fn) {
+        var ctrl = new AbortController();
+        var t = setTimeout(function () { ctrl.abort(); }, ms);
+        return fn(ctrl.signal).finally(function () { clearTimeout(t); });
+      }
+
+      function renderSuggestions() {
+        var box = document.getElementById("suggestionsHome");
+        box.innerHTML = SUGGESTIONS.map(function (s) {
+          return (
+            '<div class="suggest">' +
+            '<div class="svg-ic" style="background:' + s.c + '">' + s.svg + "</div>" +
+            "<div><strong>" + s.t + "</strong><p>" + s.d + "</p></div></div>"
+          );
+        }).join("");
+      }
+
+      function renderCityChips() {
+        var container = document.getElementById("cityChips");
+        if (!container) return;
+        if (!container.dataset.bound) {
+          container.dataset.bound = "1";
+          container.addEventListener("click", function (e) {
+            var btn = e.target.closest(".city-chip");
+            if (!btn) return;
+            state.cityId = btn.getAttribute("data-city");
+            container.querySelectorAll(".city-chip").forEach(function (c) {
+              c.classList.toggle("active", c.getAttribute("data-city") === state.cityId);
+            });
+            renderRashan(state.pkrPerUsd);
+            renderElecForCity();
+          });
+        }
+        container.innerHTML = Object.keys(CITY_PROFILES)
+          .map(function (id) {
+            var p = CITY_PROFILES[id];
+            return (
+              '<button type="button" class="city-chip' +
+              (id === state.cityId ? " active" : "") +
+              '" data-city="' +
+              id +
+              '">' +
+              p.label +
+              "</button>"
+            );
+          })
+          .join("");
+      }
+
+      function renderElecForCity() {
+        var c = CITY_PROFILES[state.cityId];
+        if (!c) return;
+        var elBijli = document.getElementById("bijliCityLabel");
+        if (elBijli) elBijli.textContent = c.label + " · " + fmtKarachi(new Date());
+        var elDisc = document.getElementById("elecDiscName");
+        if (elDisc) elDisc.textContent = c.disc;
+        var mult = c.elecMult;
+        document.getElementById("elecBody").innerHTML = ELEC_BASE_SLABS.map(function (r) {
+          var val = r.pkPerUnit;
+          var cell =
+            typeof val === "number" ? "~" + Math.round(val * mult) + " Rs" : String(val);
+          return "<tr><td>" + r.range + "</td><td>" + cell + "</td></tr>";
+        }).join("");
+      }
+
+      function priceRashanItem(item, pkrPerUsd) {
+        var anchor = USD_ANCHOR;
+        var cur = pkrPerUsd || anchor;
+        var ratio = cur / anchor;
+        var sens = item.usdSens || 0;
+        var adj = 1 + sens * (ratio - 1);
+        return Math.round(item.pkr * adj);
+      }
+
+      function renderRashan(pkrPerUsd) {
+        var city = CITY_PROFILES[state.cityId];
+        var cm = city ? city.rashanMult : 1;
+        document.getElementById("rashanTime").textContent =
+          fmtKarachi(new Date()) +
+          " · " +
+          (city ? city.label : "") +
+          " · USD " +
+          (pkrPerUsd ? fmtPkr2.format(pkrPerUsd) : "\u2014") +
+          "/$";
+        var lbl = document.getElementById("rashanCityLabel");
+        if (lbl) lbl.textContent = city ? city.label : "";
+        var g = document.getElementById("rashanGrid");
+        var sum = 0;
+        g.innerHTML = RASHAN_BASE.map(function (it) {
+          var pr = Math.round(priceRashanItem(it, pkrPerUsd) * cm);
+          sum += pr;
+          return (
+            '<div class="rashan-item"><div class="ic">' +
+            it.icon +
+            '</div><div class="nm">' +
+            it.name +
+            '</div><div class="un">' +
+            it.unit +
+            '</div><div class="pr">' +
+            fmtPkr.format(pr) +
+            " Rs</div></div>"
+          );
+        }).join("");
+        document.getElementById("homeBasket").textContent = "~" + fmtPkr.format(sum) + " Rs";
+      }
+
+      function setOverviewLoading() {
+        document.getElementById("overviewGrid").innerHTML =
+          '<div class="stat"><label>USD → PKR</label><div class="value skeleton" style="height:22px"></div></div>' +
+          '<div class="stat"><label>EUR → PKR</label><div class="value skeleton" style="height:22px"></div></div>';
+      }
+
+      function loadFx() {
+        return fetchJson(FX_URL).then(function (data) {
+          var rates = data.rates || {};
+          var dateStr = data.date || "";
+          document.getElementById("fxTime").textContent = dateStr ? dateStr + " (feed date)" : "—";
+          document.getElementById("crossTime").textContent = document.getElementById("fxTime").textContent;
+
+          var usd = pkrPerForeign(rates, "USD");
+          var eur = pkrPerForeign(rates, "EUR");
+          state.pkrPerUsd = usd;
+          document.getElementById("homeUsd").textContent = usd ? fmtPkr2.format(usd) : "—";
+
+          document.getElementById("overviewGrid").innerHTML =
+            '<div class="stat"><label>USD → PKR</label><div class="value">' + (usd ? fmtPkr2.format(usd) : "—") + '</div><div class="sub">PKR per 1 USD</div></div>' +
+            '<div class="stat"><label>EUR → PKR</label><div class="value">' + (eur ? fmtPkr2.format(eur) : "—") + '</div><div class="sub">PKR per 1 EUR</div></div>';
+
+          var list = document.getElementById("currencyList");
+          list.innerHTML = "";
+          CURRENCY_SHOW.forEach(function (pair) {
+            var code = pair[0];
+            var flag = pair[2] || "";
+            var v = pkrPerForeign(rates, code);
+            var row = document.createElement("div");
+            row.className = "currency-row";
+            row.innerHTML =
+              '<div class="left"><span class="fi" aria-hidden="true">' +
+              flag +
+              '</span><div><div class="code">' +
+              code +
+              '</div><div class="name">' +
+              pair[1] +
+              '</div></div></div>' +
+              '<div class="rate"><strong>' +
+              (v ? fmtPkr2.format(v) : "\u2014") +
+              '</strong><small>1 ' +
+              code +
+              "</small></div>";
+            list.appendChild(row);
+          });
+
+          renderRashan(usd);
+          return usd;
+        });
+      }
+
+      function renderMetalCard(label, usdVal, pkrVal, subLine, tag) {
+        tag = tag || "CoinGecko";
+        var pkrStr = pkrVal != null ? fmtPkr.format(pkrVal) + " PKR" : "\u2014";
+        var usdStr = usdVal != null ? "$" + fmtUsd.format(usdVal) : "\u2014";
+        var sub = (subLine ? subLine + " · " : usdStr + " · ") + tag;
+        return '<div class="stat"><label>' + label + '</label><div class="value">' + pkrStr + '</div><div class="sub">' + sub + "</div></div>";
+      }
+
+      function renderSarafaBlock() {
+        var g = SARAFI_GOLD;
+        var n = function (x) {
+          return new Intl.NumberFormat("en-PK").format(x);
+        };
+        return (
+          '<div class="sarafa-block"><h4>Pakistan sarafa · ' +
+          g.dateLabel +
+          '</h4><div class="sarafa-grid">' +
+          '<div class="sarafa-cell"><span>24K \u2014 1 tola</span><strong>' +
+          n(g.k24Tola) +
+          ' Rs</strong></div>' +
+          '<div class="sarafa-cell"><span>24K \u2014 10 grams</span><strong>' +
+          n(g.k24_10g) +
+          ' Rs</strong></div>' +
+          '<div class="sarafa-cell"><span>22K \u2014 1 tola</span><strong>' +
+          n(g.k22Tola) +
+          ' Rs</strong></div>' +
+          '<div class="sarafa-cell"><span>22K \u2014 10 grams</span><strong>' +
+          n(g.k22_10g) +
+          ' Rs</strong></div></div>' +
+          '<p style="margin:10px 0 0;font-size:0.65rem;color:var(--muted);line-height:1.45">These four figures match the <strong>May 13, 2026</strong> key rates you looked up (24K/22K, tola &amp; 10g). Shops add making charges; verify at your jeweller.</p></div>'
+        );
+      }
+
+      function loadMetals() {
+        document.getElementById("homeGold").textContent = new Intl.NumberFormat("en-PK").format(SARAFI_GOLD.k24Tola);
+
+        return fetchJson(COINGECKO_URL).then(function (data) {
+          var s = data["kinesis-silver"] || {};
+          var b = data.bitcoin || {};
+          var e = data.ethereum || {};
+
+          var stamps = ["bitcoin", "ethereum", "kinesis-silver"].map(function (k) {
+            return data[k] && data[k].last_updated_at;
+          }).filter(Boolean);
+          var last = stamps.length ? Math.max.apply(null, stamps) : null;
+          document.getElementById("metalTime").textContent =
+            fmtKarachi(new Date()) + (last ? " \u00b7 intl data UTC " + new Date(last * 1000).toISOString().slice(11, 19) : "");
+
+          document.getElementById("metalGrid").innerHTML =
+            renderSarafaBlock() +
+            '<div class="grid-2" style="margin-top:4px">' +
+            renderMetalCard(
+              "Silver (global ref.)",
+              s.usd != null ? Number(s.usd) : null,
+              s.pkr != null ? Number(s.pkr) : null,
+              s.usd != null ? "$" + fmtUsd.format(Number(s.usd)) + " / oz ref." : null,
+              "CoinGecko (KAG)"
+            ) +
+            renderMetalCard(
+              "Bitcoin",
+              b.usd != null ? Number(b.usd) : null,
+              b.pkr != null ? Number(b.pkr) : null,
+              b.usd != null ? "$" + fmtUsdInt.format(Number(b.usd)) + " spot" : null,
+              "CoinGecko"
+            ) +
+            renderMetalCard(
+              "Ethereum",
+              e.usd != null ? Number(e.usd) : null,
+              e.pkr != null ? Number(e.pkr) : null,
+              e.usd != null ? "$" + fmtUsd.format(Number(e.usd)) + " spot" : null,
+              "CoinGecko"
+            ) +
+            "</div>" +
+            '<p style="margin:10px 0 0;font-size:0.68rem;color:var(--muted);line-height:1.45"><strong>Chandi (Pakistan)</strong> is very shop-specific; ask your sarafa for per-tola silver. The silver tile above is an international spot proxy only.</p>';
+        }).catch(function (e) {
+          document.getElementById("metalTime").textContent = fmtKarachi(new Date());
+          document.getElementById("metalGrid").innerHTML =
+            renderSarafaBlock() +
+            '<p style="margin:10px 0 0;font-size:0.75rem;color:#f99">Live silver/crypto failed (' +
+            (e && e.message ? e.message : "network") +
+            "). Gold table above is unchanged.</p>";
+        });
+      }
+
+      function rssToJson(feedUrl, signal) {
+        return fetchJson("https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(feedUrl) + "&count=15", { signal: signal });
+      }
+
+      function jinaReaderUrl(feedUrl) {
+        return "https://r.jina.ai/" + feedUrl;
+      }
+
+      function parseJinaDawnMarkdown(text) {
+        var items = [];
+        if (!text) return items;
+        var re = /###\s+\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g;
+        var m;
+        while ((m = re.exec(text)) !== null) {
+          var title = (m[1] || "").trim();
+          var link = (m[2] || "").trim();
+          if (title.length > 3 && link.indexOf("dawn.com") !== -1) {
+            items.push({ title: title, link: link, pubDate: null, source: "Jina" });
+          }
+        }
+        return items;
+      }
+
+      function stripHtml(html) {
+        var d = document.createElement("div");
+        d.innerHTML = html || "";
+        return (d.textContent || "").replace(/\s+/g, " ").trim();
+      }
+
+      function renderNewsList(uniq) {
+        var box = document.getElementById("newsBox");
+        box.innerHTML = "";
+        if (!uniq.length) {
+          box.innerHTML = '<p style="margin:0;font-size:0.8rem;color:var(--muted)">No headlines.</p>';
+          return;
+        }
+        var head = uniq[0];
+        var storyTs = head.pubDate ? new Date(head.pubDate) : null;
+        var has = storyTs && !isNaN(storyTs.getTime());
+        document.getElementById("newsTime").textContent = has
+          ? storyTs.toLocaleString("en-PK", { timeZone: TZ, dateStyle: "medium", timeStyle: "short" }) + " PKT"
+          : fmtKarachi(new Date()) + " (fetch time)";
+
+        uniq.forEach(function (it) {
+          var row = document.createElement("div");
+          row.className = "news-item";
+          var a = document.createElement("a");
+          a.href = it.link;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.textContent = it.title || "Untitled";
+          var meta = document.createElement("div");
+          meta.className = "news-meta";
+          var parts = [];
+          if (it.pubDate) {
+            parts.push(new Date(it.pubDate).toLocaleString("en-PK", { timeZone: TZ, dateStyle: "medium", timeStyle: "short" }) + " PKT");
+          } else parts.push("Dawn (Jina)");
+          if (it.source) parts.push(it.source);
+          if (it.author && String(it.author).indexOf("none@") === -1) parts.push(stripHtml(it.author));
+          meta.textContent = parts.join(" · ");
+          row.appendChild(a);
+          row.appendChild(meta);
+          box.appendChild(row);
+        });
+      }
+
+      function loadNews() {
+        return withTimeout(18000, function (signal) {
+          return Promise.all(
+            NEWS_FEEDS.map(function (url) {
+              return rssToJson(url, signal).catch(function () {
+                return { status: "error", items: [] };
+              });
+            })
+          ).then(function (results) {
+            var items = [];
+            results.forEach(function (r) {
+              if (r && r.status === "ok" && r.items) r.items.forEach(function (it) { items.push(it); });
+            });
+            items.sort(function (a, b) {
+              return new Date(b.pubDate || 0) - new Date(a.pubDate || 0);
+            });
+            var seen = {};
+            var uniq = [];
+            for (var i = 0; i < items.length; i++) {
+              var link = items[i].link || "";
+              if (!link || seen[link]) continue;
+              seen[link] = true;
+              uniq.push(items[i]);
+              if (uniq.length >= 10) break;
+            }
+            if (uniq.length >= 3) {
+              renderNewsList(uniq);
+              return;
+            }
+            return Promise.all(
+              ["https://www.dawn.com/feeds/business", "https://www.dawn.com/feeds/latest"].map(function (u) {
+                return fetchText(jinaReaderUrl(u), { signal: signal }).catch(function () { return ""; });
+              })
+            ).then(function (texts) {
+              var merged = [];
+              texts.forEach(function (t) {
+                parseJinaDawnMarkdown(t).forEach(function (x) { merged.push(x); });
+              });
+              merged.forEach(function (x) {
+                var link = x.link || "";
+                if (!link || seen[link]) return;
+                seen[link] = true;
+                uniq.push(x);
+              });
+              uniq.sort(function (a, b) {
+                return (b.pubDate ? new Date(b.pubDate).getTime() : 0) - (a.pubDate ? new Date(a.pubDate).getTime() : 0);
+              });
+              uniq = uniq.slice(0, 10);
+              if (!uniq.length) {
+                document.getElementById("newsBox").innerHTML =
+                  '<p style="margin:0;font-size:0.8rem;color:#f99">News unavailable.</p>';
+                return;
+              }
+              renderNewsList(uniq);
+            });
+          });
+        }).catch(function () {
+          document.getElementById("newsBox").innerHTML =
+            '<p style="margin:0;font-size:0.8rem;color:#f99">News timed out.</p>';
+        });
+      }
+
+      function refreshAll() {
+        clearErr();
+        btn.disabled = true;
+        setOverviewLoading();
+        document.getElementById("currencyList").innerHTML =
+          '<div class="currency-row"><span class="skeleton" style="width:40%"></span><span class="skeleton" style="width:30%"></span></div>';
+
+        loadFx()
+          .then(function () { return loadMetals(); })
+          .catch(function (e) {
+            showErr("Data error: " + (e && e.message ? e.message : String(e)));
+          })
+          .finally(function () {
+            btn.disabled = false;
+            document.getElementById("subHead").textContent = "Updated " + fmtKarachi(new Date());
+          });
+
+        loadNews();
+      }
+
+      renderSuggestions();
+      renderCityChips();
+      renderElecForCity();
+      renderRashan(null);
+      document.getElementById("homeUsd").textContent = "\u2026";
+      document.getElementById("homeGold").textContent = new Intl.NumberFormat("en-PK").format(SARAFI_GOLD.k24Tola);
+      document.getElementById("homeBasket").textContent = "\u2026";
+      tickClock();
+      setInterval(tickClock, 1000);
+      btn.addEventListener("click", refreshAll);
+      refreshAll();
+      setInterval(refreshAll, 1000 * 60 * 3);
+    })();
+  </script>
+</body>
+</html>
